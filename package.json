@@ -1,6 +1,6 @@
 {
   "name": "dsh-exa-web-search",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds Exa to the DeepSeek Harness web search and web fetch provider menus, with a settings card for the Exa API key.",
   "type": "module",
   "license": "MIT",
@@ -27,6 +27,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "keywords": [

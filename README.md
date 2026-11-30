@@ -18,9 +18,52 @@ so Exa appears next to the shipped choices and is selected like any of them.
 
 ## Install
 
-Install this package directory as a bundle (Plugin Manager → Add plugin with the
-absolute package directory, or `plugin_manager` `install_bundle`). The patch
-inserts one plugin row named `exa-web-search`.
+### From GitHub
+
+The bundle installs straight from this repository. The profile pins the resolved
+commit, so an update is an explicit reinstall rather than a silent change.
+
+```
+plugin_manager → install_bundle
+target: github:Skirja/dsh-exa-web-search
+```
+
+### From a local checkout
+
+For development, install the package directory instead of the repository:
+
+```
+plugin_manager → install_bundle
+target: /absolute/path/to/dsh-exa-web-search
+```
+
+A directory install is a **link**: edits take effect after a re-enable with no
+commit needed, and the plugin's *Code source* then points at that directory.
+Use the GitHub install for anything you intend to keep.
+
+### After installing
+
+1. **Settings → Plugins → Web search and fetch** — set *Web search provider* and
+   *Fetch provider* to **Exa**.
+2. **Plugins → Exa web search** — paste an Exa API key if you have one.
+
+The row appears as `exa-web-search`. The tool names, schemas, and output format
+stay exactly as they were; only the provider behind them changes.
+
+### Updating
+
+```
+plugin_manager → remove_bundle,   target: dsh-exa-web-search
+plugin_manager → install_bundle,  target: github:Skirja/dsh-exa-web-search
+```
+
+The API key survives an update: it lives in the credential store under
+`EXA_API_KEY`, not inside the package.
+
+### Uninstalling
+
+Remove the bundle. To remove the credential too, clear it from the Exa card
+first — the key outlives the package.
 
 ## Requirements
 
@@ -129,6 +172,8 @@ section classifier is best-effort — measured on the Laravel docs, all three
 | `client.js` | Client plugin: the settings card. |
 | `cordis.patch.yml` | Inserts the plugin row. |
 | `locale/*.json` | Display metadata for the plugin inventory. |
+| `CHANGELOG.md` | Version history. |
+| `LICENSE` | MIT. |
 
 ## Notes
 

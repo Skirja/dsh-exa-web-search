@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Exa web search",
+    "description": "Adds Exa to the web search and web fetch provider menus, with a settings card for the Exa API key and a keyless fallback."
+  }
+}

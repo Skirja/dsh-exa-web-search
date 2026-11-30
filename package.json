@@ -1,0 +1,52 @@
+{
+  "name": "dsh-exa-web-search",
+  "version": "0.1.0",
+  "description": "Adds Exa to the DeepSeek Harness web search and web fetch provider menus, with a settings card for the Exa API key.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Skirja/dsh-exa-web-search.git"
+  },
+  "homepage": "https://github.com/Skirja/dsh-exa-web-search#readme",
+  "bugs": {
+    "url": "https://github.com/Skirja/dsh-exa-web-search/issues"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "provider.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "exa",
+    "web-search",
+    "web-fetch"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  }
+}
